@@ -43,20 +43,23 @@ Link usado como referência:
 * Entrada: Palavra Teste
 * Saída esperada: Palavra Teste
 * Critério de Aceitação: retorno diferenciando letras maiúsculas e minúsculas e com o espaço aparecendo.
-**ARQUIVO DE REFERÊNCIA: EVIDENCIA CT1**
+
+**ARQUIVO DE REFERÊNCIA: [EVIDENCIA_CT1](docs/evidence/echo_bot/EVIDENCE_CT1.txt)**
 
 ### CT2 – Linha vazia
 
 * Foi feita entradas consecutivas para o teste.
 * Saída: a cada 2 envios há um "Echo: ". Resultado esperado
-**ARQUIVO DE REFERENCIA: EVIDENCIA CT2**
+
+**ARQUIVO DE REFERENCIA: [EVIDENCIA_CT2](docs/evidence/echo_bot/EVIDENCE_CT2.txt)**
 
 ### CT3 – Linha longa
 
 * Entrada: Isso é uma frase longa que utiliza caractéres especiais e possui a intenção de testar até qual caractére ele reconhece.
 * Saída esperada: retorno idêntico
 * Critério de Aceitação: retorno diferenciando letras maiúsculas, minúsculas, com o espaço aparecendo. Como opcional, deve-se aparecer os caractéres especiais.
-**ARQUIVO DE REFERÊNCIA: EVIDENCIA CT3**
+
+**ARQUIVO DE REFERÊNCIA: [EVIDENCIA_CT3](docs/evidence/echo_bot/EVIDENCE_CT3.txt)**
 
 ## 3.3 Implementação
 
