@@ -1,2 +1,0 @@
-Arquivo qualquer somente para forçar a criação das pastas
-dentro do github. Apagar quando qualquer arquivo util aparecer

@@ -40,11 +40,16 @@ Link usado como referência:
 
 ### CT1 – Eco básico
 
-* Entrada:
-* Saída esperada:
-* Critério de Aceitação:
+* Entrada: Palavra Teste
+* Saída esperada: Palavra Teste
+* Critério de Aceitação: retorno diferenciando letras maiúsculas e minúsculas e com o espaço aparecendo.
+**ARQUIVO DE REFERÊNCIA: EVIDENCIA CT1**
 
 ### CT2 – Linha vazia
+
+* Foi feita entradas consecutivas para o teste.
+* Saída: a cada 2 envios há um "Echo: ". Resultado esperado
+**ARQUIVO DE REFERENCIA: EVIDENCIA CT2**
 
 ### CT3 – Linha longa
 

@@ -1,0 +1,6 @@
+---- Opened the serial port COM4 ----
+*** Booting Zephyr OS build zephyr-v40200 ***
+Hello! I'm your echo bot.
+Tell me something and press enter:
+---- Sent utf8 encoded message: "Palavra Teste\r" ----
+Echo: Palavra Teste
