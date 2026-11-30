@@ -53,7 +53,10 @@ Link usado como referência:
 
 ### CT3 – Linha longa
 
-(Adicionar mais casos se necessário.)
+* Entrada: Isso é uma frase longa que utiliza caractéres especiais e possui a intenção de testar até qual caractére ele reconhece.
+* Saída esperada: retorno idêntico
+* Critério de Aceitação: retorno diferenciando letras maiúsculas, minúsculas, com o espaço aparecendo. Como opcional, deve-se aparecer os caractéres especiais.
+**ARQUIVO DE REFERÊNCIA: EVIDENCIA CT3**
 
 ## 3.3 Implementação
 
