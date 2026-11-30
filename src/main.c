@@ -40,18 +40,15 @@ void serial_cb(const struct device *dev, void *user_data)
 
 	/* read until FIFO empty */
 	while (uart_fifo_read(uart_dev, &c, 1) == 1) {
-		if ((c == '\n' || c == '\r') && rx_buf_pos > 0) {
-			/* terminate string */
-			rx_buf[rx_buf_pos] = '\0';
-
-			/* if queue is full, message is silently dropped */
-			k_msgq_put(&uart_msgq, &rx_buf, K_NO_WAIT);
-
-			/* reset the buffer (it was copied to the msgq) */
-			rx_buf_pos = 0;
-		} else if (rx_buf_pos < (sizeof(rx_buf) - 1)) {
-			rx_buf[rx_buf_pos++] = c;
-		}
+			if (c == '\n' || c == '\r') {
+    			if (rx_buf_pos > 0) {
+        			rx_buf[rx_buf_pos] = '\0';
+   			    	k_msgq_put(&uart_msgq, &rx_buf, K_NO_WAIT);
+    			}
+    	rx_buf_pos = 0;
+	} else if (rx_buf_pos < (sizeof(rx_buf) - 1)) {
+    		rx_buf[rx_buf_pos++] = c;
+	}
 		/* else: characters beyond buffer size are dropped */
 	}
 }
