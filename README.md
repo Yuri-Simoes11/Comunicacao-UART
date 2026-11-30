@@ -48,8 +48,11 @@ Link usado como referência:
 
 ### CT2 – Linha vazia
 
-* Foi feita entradas consecutivas para o teste.
-* Saída: a cada 2 envios há um "Echo: ". Resultado esperado
+* Entrada: pressionar Enter sem digitar nenhum caractere.
+* Saída esperada: o programa deve identificar o encerramento da linha vazia sem apresentar caracteres indevidos ou duplicar o processamento da mesma entrada.
+* Critério de Aceitação: verificar se o programa trata corretamente uma linha sem conteúdo e se não interpreta os caracteres CR e LF como duas entradas independentes.
+
+* Observação: durante os testes, foi observado que a mensagem "Echo: " aparece a cada dois envios. Esse comportamento será investigado para verificar se está relacionado ao tratamento de CR/LF.
 
 **ARQUIVO DE REFERENCIA: [EVIDENCIA_CT2](docs/evidence/echo_bot/EVIDENCE_CT2.txt)**
 
@@ -58,6 +61,8 @@ Link usado como referência:
 * Entrada: Isso é uma frase longa que utiliza caractéres especiais e possui a intenção de testar até qual caractére ele reconhece.
 * Saída esperada: retorno idêntico
 * Critério de Aceitação: retorno diferenciando letras maiúsculas, minúsculas, com o espaço aparecendo. Como opcional, deve-se aparecer os caractéres especiais.
+
+* Observação: o código possui o limite de 30 caractéres legíveis, portanto a frase nunca aparecerá completa
 
 **ARQUIVO DE REFERÊNCIA: [EVIDENCIA_CT3](docs/evidence/echo_bot/EVIDENCE_CT3.txt)**
 
