@@ -1,0 +1,21 @@
+conversa: {
+    shape: sequence_diagram
+
+    CPU: Computador
+    Placa: KL25z
+    CT1: {
+        CPU -> Placa: "Palavra Teste\r"
+        Placa -> CPU: Echo: Palavra Teste
+    }
+    CT2: {
+        CPU -> Placa: "\r"
+        Placa -> CPU: ""
+
+        CPU -> Placa: "\r"
+        Placa -> CPU: Echo:
+    }
+    CT3: {
+        CPU -> Placa: "Isso é uma frase longa que utiliza caractéres especiais e possui a intenção de testar até qual caractére ele reconhece.\r"
+        Placa -> CPU: Echo: Isso é uma frase longa que uti
+    }
+}
