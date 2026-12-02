@@ -1,0 +1,35 @@
+---- Closed the serial port COM4 ----
+---- Opened the serial port COM4 ----
+Loop 0: Packet: 0
+Loop 0: Packet: 1
+Loop 0: Packet: 2
+r-v40200 ***
+[00:00:00.000,000] <inf> sample: Loop 0: Sending 3 packets
+[00:00:00.000,000] <inf> sample: RX is now enabled
+Loop 1: Packet: 0
+Loop 1: Packet: 1
+Loop 1: Packet: 2
+Loop 1: Packet: 3
+[00:00:05.000,000] <inf> sample: Loop 1: Sending 4 packets
+[00:00:05.001,000] <inf> sample: RX is now disabled
+Loop 2: Packet: 0
+Loop 2: Packet: 1
+[00:00:10.001,000] <inf> sample: Loop 2: Sending 2 packets
+[00:00:10.001,000] <inf> sample: RX is now enabled
+Loop 3: Packet: 0
+[00:00:15.001,000] <inf> sample: Loop 3: Sending 1 packets
+[00:00:15.001,000] <inf> sample: RX is now disabled
+Loop 4: Packet: 0
+Loop 4: Packet: 1
+[00:00:20.001,000] <inf> sample: Loop 4: Sending 2 packets
+[00:00:20.002,000] <inf> sample: RX is now enabled
+Loop 5: Packet: 0
+Loop 5: Packet: 1
+[00:00:25.002,000] <inf> sample: Loop 5: Sending 2 packets
+[00:00:25.002,000] <inf> sample: RX is now disabled
+Loop 6: Packet: 0
+Loop 6: Packet: 1
+Loop 6: Packet: 2
+[00:00:30.002,000] <inf> sample: Loop 6: Sending 3 packets
+[00:00:30.003,000] <inf> sample: RX is now enabled
+---- Closed the serial port COM4 ----
