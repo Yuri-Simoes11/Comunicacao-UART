@@ -70,9 +70,14 @@ Link usado como referência:
 
 * Arquivo(s) modificados: 
 1. Foi modificada a condição de identificação do final de linha na função serial_cb(), separando a detecção dos caracteres CR/LF da verificação de conteúdo do buffer.
+2. main.c 
+3. prj.conf 
  
 * Justificativa das alterações: 
-2. Essa alteração evita que caracteres de finalização sejam armazenados como dados quando uma linha vazia é recebida, permitindo que o buffer seja reiniciado corretamente sem gerar mensagens vazias na fila.
+1. Essa alteração evita que caracteres de finalização sejam armazenados como dados quando uma linha vazia é recebida, permitindo que o buffer seja reiniciado corretamente sem gerar mensagens vazias na fila.
+2. Foi modificada a questão do limite de caracteres de cada mensagem. Agora, MSG_SIZE terá um valor dinâmico: primeiro o limite será verificado e alterado, caso necessário.
+3. Adição da linha "CONFIG_HEAP_MEM_POOL_SIZE=2048".
+
 
 ## 3.4 Evidências de Funcionamento
 
