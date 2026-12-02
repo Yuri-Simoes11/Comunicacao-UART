@@ -1,0 +1,7 @@
+*** Booting Zephyr OS build zephyr-v40200 ***
+Hello! I'm your dynamic echo bot.
+Tell me something of any length and press enter:
+---- Sent utf8 encoded message: "Isso é uma frase longa que utiliza caractéres especiais e possui a intenção de testar até qual caractére ele reconhece.\r" ----
+Echo: Isso é uma frase longa que utiliza caractéres especiais e possui a intenção de testar até qual caract��re ele reconhece.
+---- Sent utf8 encoded message: "Isso é uma frase longa que utiliza caractéres especiais e possui a inte\r" ----
+Echo: Isso é uma frase longa que utiliza caractéres especiais e possui a inte

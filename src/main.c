@@ -7,26 +7,25 @@
 #include <zephyr/kernel.h>
 #include <zephyr/device.h>
 #include <zephyr/drivers/uart.h>
+#include <zephyr/sys/ring_buffer.h>
 
 #include <string.h>
 
 /* change this to any other UART peripheral if desired */
 #define UART_DEVICE_NODE DT_CHOSEN(zephyr_shell_uart)
 
-#define MSG_SIZE 32
+/* Tamanho total do buffer circular intermediário da ISR */
+#define RING_BUF_SIZE 256
+/* Tamanho inicial da alocação dinâmica (cresce sob demanda) */
+#define INITIAL_MSG_CAP 16
 
-/* queue to store up to 10 messages (aligned to 4-byte boundary) */
-K_MSGQ_DEFINE(uart_msgq, MSG_SIZE, 10, 4);
+RING_BUF_DECLARE(uart_ringbuf, RING_BUF_SIZE);
+K_SEM_DEFINE(uart_rx_sem, 0, 1);
 
 static const struct device *const uart_dev = DEVICE_DT_GET(UART_DEVICE_NODE);
 
-/* receive buffer used in UART ISR callback */
-static char rx_buf[MSG_SIZE];
-static int rx_buf_pos;
-
 /*
- * Read characters from UART until line end is detected. Afterwards push the
- * data to the message queue.
+ * Lê os caracteres da UART na ISR e os deposita no ring buffer (ISR-safe)
  */
 void serial_cb(const struct device *dev, void *user_data)
 {
@@ -38,25 +37,20 @@ void serial_cb(const struct device *dev, void *user_data)
 		return;
 	}
 
-	/* read until FIFO empty */
+	/* Lê até esvaziar a FIFO de hardware */
 	while (uart_fifo_read(uart_dev, &c, 1) == 1) {
-			if (c == '\n' || c == '\r') {
-    			if (rx_buf_pos > 0) {
-        			rx_buf[rx_buf_pos] = '\0';
-   			    	k_msgq_put(&uart_msgq, &rx_buf, K_NO_WAIT);
-    			}
-    	rx_buf_pos = 0;
-	} else if (rx_buf_pos < (sizeof(rx_buf) - 1)) {
-    		rx_buf[rx_buf_pos++] = c;
+		/* Insere byte no ring buffer; descarta se estiver cheio */
+		ring_buf_put(&uart_ringbuf, &c, 1);
 	}
-		/* else: characters beyond buffer size are dropped */
-	}
+
+	/* Sinaliza ao main que há dados prontos para leitura */
+	k_sem_give(&uart_rx_sem);
 }
 
 /*
  * Print a null-terminated string character by character to the UART interface
  */
-void print_uart(char *buf)
+void print_uart(const char *buf)
 {
 	int msg_len = strlen(buf);
 
@@ -67,8 +61,6 @@ void print_uart(char *buf)
 
 int main(void)
 {
-	char tx_buf[MSG_SIZE];
-
 	if (!device_is_ready(uart_dev)) {
 		printk("UART device not found!");
 		return 0;
@@ -89,14 +81,67 @@ int main(void)
 	}
 	uart_irq_rx_enable(uart_dev);
 
-	print_uart("Hello! I'm your echo bot.\r\n");
-	print_uart("Tell me something and press enter:\r\n");
+	print_uart("Hello! I'm your dynamic echo bot.\r\n");
+	print_uart("Tell me something of any length and press enter:\r\n");
 
-	/* indefinitely wait for input from the user */
-	while (k_msgq_get(&uart_msgq, &tx_buf, K_FOREVER) == 0) {
-		print_uart("Echo: ");
-		print_uart(tx_buf);
-		print_uart("\r\n");
+	size_t capacity = INITIAL_MSG_CAP;
+	size_t len = 0;
+	char *dyn_buf = k_malloc(capacity);
+
+	if (dyn_buf == NULL) {
+		printk("Erro: falha ao alocar memoria inicial\n");
+		return 0;
 	}
+
+	uint8_t c;
+
+	while (1) {
+		/* Aguarda a interrupção avisar que chegaram bytes */
+		k_sem_take(&uart_rx_sem, K_FOREVER);
+
+		/* Consome todos os bytes disponíveis no ring buffer */
+		while (ring_buf_get(&uart_ringbuf, &c, 1) == 1) {
+			if (c == '\n' || c == '\r') {
+				if (len > 0) {
+					dyn_buf[len] = '\0';
+
+					print_uart("Echo: ");
+					print_uart(dyn_buf);
+					print_uart("\r\n");
+
+					/* Libera a mensagem atual e reinicia para a próxima */
+					k_free(dyn_buf);
+					capacity = INITIAL_MSG_CAP;
+					len = 0;
+					dyn_buf = k_malloc(capacity);
+
+					if (dyn_buf == NULL) {
+						printk("Erro: sem memoria na heap\n");
+						return 0;
+					}
+				}
+			} else {
+				/* Se atingir a capacidade atual (reservando 1 byte para '\0'), dobra o buffer */
+				if (len + 1 >= capacity) {
+					size_t new_capacity = capacity * 2;
+					char *new_buf = k_malloc(new_capacity);
+
+					if (new_buf == NULL) {
+						printk("Erro: limite da heap atingido (%zu bytes)\n", len);
+						continue;
+					}
+
+					memcpy(new_buf, dyn_buf, len);
+					k_free(dyn_buf);
+
+					dyn_buf = new_buf;
+					capacity = new_capacity;
+				}
+
+				dyn_buf[len++] = c;
+			}
+		}
+	}
+
 	return 0;
 }
