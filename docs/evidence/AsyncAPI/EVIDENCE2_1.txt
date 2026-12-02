@@ -1,0 +1,50 @@
+Prova que o código executa continuamente:
+
+[00:18:15.105,000] <inf> sample: RX is now disabled
+Loop 220: Packet: 0
+Loop 220: Packet: 1
+Loop 220: Packet: 2
+[00:18:20.106,000] <inf> sample: Loop 220: Sending 3 packets
+[00:18:20.106,000] <inf> sample: RX is now enabled
+Loop 221: Packet: 0
+[00:18:25.106,000] <inf> sample: Loop 221: Sending 1 packets
+[00:18:25.106,000] <inf> sample: RX is now disabled
+Loop 222: Packet: 0
+Loop 222: Packet: 1
+Loop 222: Packet: 2
+Loop 222: Packet: 3
+[00:18:30.106,000] <inf> sample: Loop 222: Sending 4 packets
+[00:18:30.107,000] <inf> sample: RX is now enabled
+Loop 223: Packet: 0
+[00:18:35.107,000] <inf> sample: Loop 223: Sending 1 packets
+[00:18:35.107,000] <inf> sample: RX is now disabled
+Loop 224: Packet: 0
+Loop 224: Packet: 1
+Loop 224: Packet: 2
+Loop 224: Packet: 3
+[00:18:40.107,000] <inf> sample: Loop 224: Sending 4 packets
+[00:18:40.108,000] <inf> sample: RX is now enabled
+Loop 225: Packet: 0
+[00:18:45.108,000] <inf> sample: Loop 225: Sending 1 packets
+[00:18:45.108,000] <inf> sample: RX is now disabled
+Loop 226: Packet: 0
+Loop 226: Packet: 1
+[00:18:50.108,000] <inf> sample: Loop 226: Sending 2 packets
+[00:18:50.109,000] <inf> sample: RX is now enabled
+Loop 227: Packet: 0
+[00:18:55.109,000] <inf> sample: Loop 227: Sending 1 packets
+[00:18:55.109,000] <inf> sample: RX is now disabled
+Loop 228: Packet: 0
+Loop 228: Packet: 1
+Loop 228: Packet: 2
+Loop 228: Packet: 3
+[00:19:00.109,000] <inf> sample: Loop 228: Sending 4 packets
+[00:19:00.110,000] <inf> sample: RX is now enabled
+Loop 229: Packet: 0
+Loop 229: Packet: 1
+Loop 229: Packet: 2
+[00:19:05.110,000] <inf> sample: Loop 229: Sending 3 packets
+[00:19:05.110,000] <inf> sample: RX is now disabled
+Loop 230: Packet: 0
+Loop 230: Packet: 1
+---- Closed the serial port COM4 ----
