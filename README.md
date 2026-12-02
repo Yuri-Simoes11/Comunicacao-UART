@@ -68,8 +68,11 @@ Link usado como referência:
 
 ## 3.3 Implementação
 
-* Arquivo(s) modificados:
-* Justificativa das alterações:
+* Arquivo(s) modificados: 
+1. Foi modificada a condição de identificação do final de linha na função serial_cb(), separando a detecção dos caracteres CR/LF da verificação de conteúdo do buffer.
+ 
+* Justificativa das alterações: 
+2. Essa alteração evita que caracteres de finalização sejam armazenados como dados quando uma linha vazia é recebida, permitindo que o buffer seja reiniciado corretamente sem gerar mensagens vazias na fila.
 
 ## 3.4 Evidências de Funcionamento
 
