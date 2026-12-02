@@ -1,0 +1,14 @@
+---- Opened the serial port COM4 ----
+*** Booting Zephyr OS build zephyr-v40200 ***
+[00:00:00.000,000] <inf> sample: Loop 0: Sending 1 packets
+[00:00:00.000,000] <err> sample: Unknown error (-134)
+[00:00:00.000,000] <inf> sample: RX is now enabled
+[00:00:05.000,000] <inf> sample: Loop 1: Sending 1 packets
+[00:00:05.000,000] <err> sample: Unknown error (-134)
+[00:00:05.000,000] <inf> sample: RX is now disabled
+[00:00:10.000,000] <inf> sample: Loop 2: Sending 2 packets
+[00:00:10.000,000] <err> sample: Unknown error (-134)
+[00:00:10.000,000] <err> sample: Unknown error (-134)
+[00:00:10.001,000] <inf> sample: RX is now enabled
+[00:00:15.001,000] <inf> sample: Loop 3: Sending 2 packets
+---- Closed the serial port COM4 ----

@@ -111,11 +111,21 @@ Link usado como referência:
 
 ### CT1 – Transmissão de pacotes a cada 5s
 
+* Saída esperada: Os pacotes sejam, pelo menos transmitidos
+* Observação: o envio dos pacotes aparentemente ocorre 3 vezes somente
+
 ### CT2 – Recepção
+
+* Saída esperada: mostrar os pacotes sem erro.
+* Observação: o código está retornando o erro -134, de comando não aceito.
 
 ### CT3 – Verificação de timing dos 5s
 
-(Adicionar mais casos se necessário.)
+* Saída esperada: todos os pacotes sejam enviados e recebidos na janela de 5 segundos.
+* Observação: o código na terceira execução é possível ver um pequeno delay, e apartir dele não ocorre mais nenhuma execução.
+
+**ARQUIVO DE REFERÊNCIA: [EVIDENCIA](docs/evidence/AseyncAPI/EVIDENCE1.txt)**
+**UM ÚNICO ARQUIVO POIS TODOS OS ERROS SÃO VISÍVEIS NELES E TODAS EXECUÇÕES GERAM O MESMO TERMINAL**
 
 ## 4.3 Implementação
 
